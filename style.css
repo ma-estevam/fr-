@@ -1,0 +1,672 @@
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Paleta romântica */
+  --color-bg-a: #fce4ec; /* rosa muito claro */
+  --color-bg-b: #f8bbd9; /* rosa suave */
+  --color-bg-c: #e8d5f5; /* lilás suave */
+  --color-bg-d: #fce4ec;
+
+  --color-text-main: #7b2d5a;
+  --color-text-light: #b04a7a;
+  --color-tagline: #9c4270;
+
+  --color-card-bg: rgba(255, 255, 255, 0.3);
+  --color-card-border: rgba(255, 255, 255, 0.6);
+
+  --color-btn: #e91e8c;
+  --color-btn-hover: #c2185b;
+
+  --color-progress: #e91e8c;
+  --color-glow: rgba(233, 30, 140, 0.35);
+
+  /* Tamanhos */
+  --flower-size: clamp(160px, 44vw, 240px);
+
+  /* Tipografia */
+  --font-display: "Georgia", "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+
+  --fs-tagline: clamp(0.75rem, 2.5vw, 1rem);
+  --fs-message: clamp(1rem, 3vw, 1.25rem);
+  --fs-instruction: clamp(0.8rem, 2.5vw, 1rem);
+
+  /* Transições */
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  background: linear-gradient(
+    135deg,
+    var(--color-bg-a) 0%,
+    var(--color-bg-b) 35%,
+    var(--color-bg-c) 65%,
+    var(--color-bg-d) 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  color: var(--color-text-main);
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================================
+   CANVAS DE PARTÍCULAS
+   ============================================================ */
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ============================================================
+   PÉTALAS CAINDO
+   ============================================================ */
+#petals-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.falling-petal {
+  position: absolute;
+  top: -30px;
+  width: clamp(8px, 2vw, 14px);
+  height: clamp(12px, 3vw, 20px);
+  border-radius: 50% 50% 50% 0;
+  background: linear-gradient(135deg, #f8bbd9, #e91e8c88);
+  opacity: 0;
+  animation: petalFall linear infinite;
+  transform-origin: top center;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   LAYOUT PRINCIPAL
+   ============================================================ */
+.main-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 2.5rem);
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+  width: 100%;
+  max-width: 600px;
+  animation: pageEntry 1s ease both;
+}
+
+@keyframes pageEntry {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   CABEÇALHO
+   ============================================================ */
+.site-header {
+  text-align: center;
+}
+
+.site-tagline {
+  font-family: var(--font-display);
+  font-size: var(--fs-tagline);
+  color: var(--color-tagline);
+  font-style: italic;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 8px rgba(233, 30, 140, 0.15);
+}
+
+/* ============================================================
+   SEÇÃO DA FLOR
+   ============================================================ */
+.flower-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 1.25rem);
+}
+
+/* ============================================================
+   WRAPPER DA FLOR (área clicável + anel)
+   ============================================================ */
+.flower-wrapper {
+  position: relative;
+  width: calc(var(--flower-size) + 40px);
+  height: calc(var(--flower-size) + 40px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Foco pelo teclado — visível e elegante */
+.flower-wrapper:focus-visible {
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 6px var(--color-btn);
+  border-radius: 50%;
+}
+
+/* ============================================================
+   ANEL DE PROGRESSO SVG
+   ============================================================ */
+.progress-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.progress-ring__track {
+  fill: none;
+  stroke: rgba(233, 30, 140, 0.12);
+  stroke-width: 5;
+}
+
+.progress-ring__fill {
+  fill: none;
+  stroke: var(--color-progress);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 553; /* 2π × r = 2π × 88 ≈ 553 */
+  stroke-dashoffset: 553;
+  transition: stroke-dashoffset 0.05s linear;
+  filter: drop-shadow(0 0 6px var(--color-glow));
+}
+
+/* ============================================================
+   BRILHO AO SEGURAR
+   ============================================================ */
+.hold-glow {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(233, 30, 140, 0.22) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth);
+}
+
+.flower-wrapper.is-holding .hold-glow {
+  opacity: 1;
+  animation: glowPulse 0.8s ease infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* ============================================================
+   A FLOR (container do SVG)
+   ============================================================ */
+.flower {
+  position: relative;
+  width: var(--flower-size);
+  /* altura proporcional ao viewBox 300×420 */
+  height: calc(var(--flower-size) * 1.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sway 6s ease-in-out infinite;
+  transform-origin: bottom center;
+  transition:
+    transform var(--transition-spring),
+    filter var(--transition-smooth);
+  margin-top: 10px;
+}
+
+/* SVG da rosa ocupa 100% do container */
+.rose-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 8px 20px rgba(140, 0, 60, 0.25));
+  transition: filter var(--transition-smooth);
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.02);
+  }
+}
+
+/* Hover na flor */
+.flower-wrapper:hover .flower,
+.flower-wrapper:focus-visible .flower {
+  filter: drop-shadow(0 0 22px rgba(233, 30, 140, 0.5));
+  transform: scale(1.08) rotate(0deg);
+  animation: none;
+}
+
+.flower-wrapper:hover .rose-svg,
+.flower-wrapper:focus-visible .rose-svg {
+  filter: drop-shadow(0 0 22px rgba(233, 30, 140, 0.5)) brightness(1.08);
+}
+
+/* Estado "desabrochando" */
+.flower.blooming {
+  animation: bloom 0.7s var(--transition-spring) both;
+}
+
+@keyframes bloom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(0deg);
+  }
+}
+
+/* ============================================================
+   INSTRUÇÃO
+   ============================================================ */
+.flower-instruction {
+  font-family: var(--font-display);
+  font-size: var(--fs-instruction);
+  color: var(--color-text-light);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-align: center;
+  animation: instructionPulse 3s ease-in-out infinite;
+  margin-top: 0.5rem;
+}
+
+@keyframes instructionPulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.flower-instruction.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* ============================================================
+   CARD DA MENSAGEM
+   ============================================================ */
+.message-card {
+  width: 100%;
+  max-width: 480px;
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s var(--transition-spring);
+  pointer-events: none;
+}
+
+.message-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.message-card__inner {
+  background: var(--color-card-bg);
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid var(--color-card-border);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1.25rem, 5vw, 2rem);
+  box-shadow:
+    0 8px 32px rgba(233, 30, 140, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.message-card__icon {
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.message-card__text {
+  font-family: var(--font-display);
+  font-size: var(--fs-message);
+  color: var(--color-text-main);
+  font-style: italic;
+  line-height: 1.8;
+  border: none;
+}
+
+.message-card__text p {
+  animation: fadeLineIn 0.6s ease both;
+}
+
+.message-card__text p:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.message-card__text p:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.message-card__text p:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.message-card__text p:nth-child(4) {
+  animation-delay: 0.7s;
+}
+.message-card__text p:nth-child(5) {
+  animation-delay: 0.9s;
+}
+
+@keyframes fadeLineIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   BOTÃO GUARDAR
+   ============================================================ */
+.save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: linear-gradient(135deg, var(--color-btn), #ad1457);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.7em 1.8em;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition:
+    transform var(--transition-spring),
+    box-shadow var(--transition-smooth),
+    background var(--transition-smooth);
+  box-shadow: 0 4px 18px rgba(233, 30, 140, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.save-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  transition: background 0.25s;
+}
+
+.save-btn:hover:not([disabled]) {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(233, 30, 140, 0.45);
+}
+
+.save-btn:active:not([disabled]) {
+  transform: scale(0.97);
+}
+
+.save-btn:focus-visible {
+  outline: 3px solid var(--color-btn);
+  outline-offset: 4px;
+}
+
+.save-btn.saved {
+  background: linear-gradient(135deg, #c2185b, #880e4f);
+  cursor: default;
+}
+
+/* ============================================================
+   EXPLOSÃO DE CORAÇÕES
+   ============================================================ */
+.burst-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.burst-particle {
+  position: absolute;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  pointer-events: none;
+  animation: burstFly 1.2s ease-out both;
+  will-change: transform, opacity;
+}
+
+@keyframes burstFly {
+  0% {
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--dr));
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .falling-petal,
+  .burst-particle {
+    display: none !important;
+  }
+
+  body {
+    background: var(--color-bg-a);
+    animation: none;
+  }
+}
+
+/* ============================================================
+   NOVA FLOR EM IMAGEM
+   ============================================================ */
+
+.flower-image {
+  width: var(--flower-size);
+  height: var(--flower-size);
+  object-fit: contain;
+  display: block;
+
+  margin-top: 20px;
+
+  user-select: none;
+  pointer-events: none;
+
+  filter: drop-shadow(0 8px 12px rgba(10, 45, 100, 0.25))
+    drop-shadow(0 0 8px rgba(220, 30, 45, 0.25));
+
+  animation: flowerSway 5s ease-in-out infinite;
+
+  transform-origin: bottom center;
+
+  transition:
+    transform var(--transition-spring),
+    filter var(--transition-smooth);
+}
+
+@keyframes flowerSway {
+  0%,
+  100% {
+    transform: rotate(-3deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(3deg) scale(1.03);
+  }
+}
+
+.flower-wrapper:hover .flower-image,
+.flower-wrapper:focus-visible .flower-image {
+  animation: none;
+
+  transform: scale(1.1);
+
+  filter: drop-shadow(0 10px 15px rgba(10, 45, 100, 0.3))
+    drop-shadow(0 0 18px rgba(220, 30, 45, 0.55));
+}
+
+.flower-image.blooming {
+  animation: imageBloom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes imageBloom {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: scale(1.3) rotate(-4deg);
+  }
+
+  100% {
+    transform: scale(1.12) rotate(0deg);
+  }
+}
+
+@media (max-width: 400px) {
+  .flower-image {
+    max-width: 160px;
+    max-height: 160px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVIDADE EXTRA
+   ============================================================ */
+@media (max-width: 400px) {
+  :root {
+    --flower-size: clamp(120px, 55vw, 160px);
+    --stem-height: clamp(50px, 12vw, 70px);
+  }
+}
+
+@media (max-width: 320px) {
+  :root {
+    --flower-size: 120px;
+    --stem-height: 50px;
+  }
+
+  .message-card__inner {
+    padding: 1.2rem 1rem;
+  }
+}
+
+/* Evita scroll horizontal */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}

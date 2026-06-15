@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8b4c8" />
+    <title>Uma Flor Para Você 🌸</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Partículas de fundo -->
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+    <!-- Pétalas caindo -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Conteúdo principal -->
+    <main class="main-wrapper" role="main">
+      <header class="site-header">
+        
+      </header>
+
+      <!-- Flor interativa -->
+      <section class="flower-section">
+        <div
+          class="flower-wrapper"
+          id="flower-wrapper"
+          tabindex="0"
+          role="button"
+          aria-label="Flor interativa. Pressione e segure por 2 segundos para revelar uma mensagem especial."
+          aria-pressed="false"
+        >
+          <!-- Anel de progresso SVG -->
+          <svg class="progress-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="progress-ring__track" cx="100" cy="100" r="88" />
+            <circle
+              class="progress-ring__fill"
+              id="progress-fill"
+              cx="100"
+              cy="100"
+              r="88"
+            />
+          </svg>
+
+          <!-- Rosa CSS -->
+          <div
+            class="flower-wrapper"
+            id="flower-wrapper"
+            tabindex="0"
+            role="button"
+            aria-label="Flor interativa. Pressione e segure por 2 segundos para revelar uma mensagem especial."
+            aria-pressed="false"
+          >
+            <svg class="progress-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="progress-ring__track" cx="100" cy="100" r="88" />
+
+              <circle
+                class="progress-ring__fill"
+                id="progress-fill"
+                cx="100"
+                cy="100"
+                r="88"
+              />
+            </svg>
+
+            <img
+              src="asset/fro-vermeia.png"
+              alt=""
+              class="flower flower-image"
+              id="flower"
+              aria-hidden="true"
+              draggable="false"
+            />
+
+            <div class="hold-glow" id="hold-glow" aria-hidden="true"></div>
+          </div>
+          <!-- Brilho ao pressionar -->
+          <div class="hold-glow" id="hold-glow" aria-hidden="true"></div>
+        </div>
+        <!-- /.flower-wrapper -->
+
+        <!-- Instrução -->
+        <p
+          class="flower-instruction"
+          id="flower-instruction"
+          aria-live="polite"
+        >
+          Pressione e segure a flor
+        </p>
+      </section>
+
+      <!-- Card com mensagem revelada -->
+      <section
+        class="message-card"
+        id="message-card"
+        role="region"
+        aria-label="Mensagem especial"
+        aria-hidden="true"
+        hidden
+      >
+        <div class="message-card__inner">
+          <div class="message-card__icon" aria-hidden="true">🌸</div>
+          <blockquote class="message-card__text">
+            <p>Feliz dia ligante</p>
+          </blockquote>
+         
+        </div>
+      </section>
+
+      <!-- Explosão de corações / partículas -->
+      <div
+        class="burst-container"
+        id="burst-container"
+        aria-hidden="true"
+      ></div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
